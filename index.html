@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FlowSentinel centralizes n8n workflow error monitoring with AI-assisted diagnosis, email alerts and incident logging.">
+  <meta name="theme-color" content="#090d1b">
+  <title>FlowSentinel — See failures clearly. Respond faster.</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080c19;--panel:#10182b;--panel2:#131e35;--line:#263451;--text:#edf2ff;--muted:#9aa9c4;--purple:#9b7bff;--blue:#55b8ff;--green:#53dfb0;--red:#ff718d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#25204c 0,transparent 38%),radial-gradient(ellipse at 0 30%,#102744 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;box-shadow:0 8px 28px #7e6cff40}.logo svg{width:22px}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:11px;background:linear-gradient(110deg,#8c6bfa,#4c9fff);color:white;font-weight:750;border:0;cursor:pointer;box-shadow:0 9px 28px #7668ff30;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#18233a;border:1px solid var(--line);box-shadow:none}.hero{padding:92px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c9bbff;background:#9b7bff18;border:1px solid #9b7bff40;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.5px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(42px,5.5vw,66px);line-height:1.06;letter-spacing:-2.5px;margin:22px 0}.gradient{background:linear-gradient(100deg,#c2aaff,#73caff);background-clip:text;color:transparent}.lead{font-size:17px;color:var(--muted);max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 20px}.micro{font-size:12px;color:#8190aa}.preview{border:1px solid #354365;background:linear-gradient(145deg,#151f36,#0d1425);border-radius:19px;padding:20px;box-shadow:0 28px 90px #0008;transform:perspective(1000px) rotateY(-4deg)}.previewtop{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.live{color:var(--green);font-weight:700}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}.stat{background:#ffffff08;border:1px solid #ffffff0b;padding:12px;border-radius:12px}.stat b{display:block;font-size:23px}.stat span{font-size:10px;color:var(--muted)}.incident{border:1px solid #ff718d40;background:#ff718d0b;padding:14px;border-radius:12px;margin-top:12px}.incidenthead{display:flex;justify-content:space-between;gap:10px;font-size:12px}.pill{border-radius:99px;padding:3px 8px;background:#ff718d20;color:#ff9bad;font-size:10px;font-weight:800}.code{font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9c8e2;margin-top:12px;white-space:pre-wrap}.section{padding:76px 0}.sectionhead{text-align:center;max-width:700px;margin:0 auto 36px}.kicker{color:#b8a6ff;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.7px}.section h2{font-size:clamp(30px,4vw,42px);letter-spacing:-1.3px;line-height:1.15;margin:12px 0}.sub{color:var(--muted);max-width:650px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(150deg,#121c31,#0d1425);border:1px solid var(--line);border-radius:16px;padding:22px}.ic{width:40px;height:40px;border-radius:12px;background:#9b7bff20;color:#c3b3ff;display:grid;place-items:center;font-size:19px}.card h3{margin:15px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:13px;margin:0}.demo-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;background:#0d1425;border:1px solid var(--line);border-radius:20px;padding:20px}.demo-controls,.demo-output{background:#121c30;border:1px solid #283958;border-radius:14px;padding:20px}.demo-controls label{display:block;font-size:12px;color:#c5d0e4;font-weight:700;margin-bottom:9px}.demo-controls select{width:100%;background:#0a1120;color:white;border:1px solid #354665;padding:13px;border-radius:9px;font:inherit}.demo-controls .btn{width:100%;margin-top:15px}.hint{font-size:11px;color:var(--muted);margin-top:10px}.output-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px}.output-head strong{font-size:13px}.status{font-size:10px;color:var(--green);background:#53dfb015;padding:5px 8px;border-radius:99px}.placeholder{min-height:220px;display:grid;place-items:center;text-align:center;color:#8090ac;font-size:13px}.result{display:none;padding-top:15px}.result.show{display:block}.result h3{font-size:20px;margin:6px 0}.result p{font-size:13px;color:var(--muted)}.result ul{padding-left:19px;color:#c5d0e4;font-size:13px}.result li{margin:6px 0}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.resultbox{background:#ffffff08;border:1px solid #ffffff0b;padding:10px;border-radius:9px}.resultbox small{display:block;color:var(--muted);font-size:10px}.resultbox b{font-size:13px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:18px;border:1px solid var(--line);background:#ffffff06;border-radius:14px}.num{font-size:12px;color:#b8a6ff;font-weight:900}.step h3{font-size:14px;margin:9px 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}.cta{padding:36px;border:1px solid #7869d355;border-radius:20px;background:radial-gradient(ellipse at 90% 0,#42336d80,transparent 50%),#111a2e;display:flex;justify-content:space-between;align-items:center;gap:24px}.cta h2{font-size:30px;margin:0 0 8px}.cta p{margin:0;color:var(--muted);font-size:13px}.note{font-size:11px;color:#8493ae;margin-top:15px}footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8190aa;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.preview{transform:none}.cards{grid-template-columns:1fr 1fr}.demo-shell{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{gap:13px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.nav{height:65px}.navlinks{display:none}.hero{padding:52px 0}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.cta{padding:24px;display:block}.cta .btn{margin-top:18px}.stat b{font-size:19px}.section{padding:55px 0}.demo-shell{padding:10px}.demo-controls,.demo-output{padding:15px}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>FlowSentinel</a>
+    <nav class="navlinks"><a href="#features">Features</a><a href="#demo">Interactive demo</a><a href="#how">How it works</a><a href="#purchase">Get FlowSentinel</a></nav>
+    <a class="btn secondary" href="#demo">Try demo <span>↗</span></a>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span> AI-ASSISTED N8N ERROR MONITORING</span>
+        <h1>See failures clearly.<br><span class="gradient">Respond faster.</span></h1>
+        <p class="lead">FlowSentinel helps you monitor configured n8n workflows, understand execution failures with AI-assisted diagnosis, receive email alerts and keep a searchable incident history.</p>
+        <div class="actions"><a class="btn" href="#demo">Explore interactive demo <span>→</span></a><a class="btn secondary" href="#how">How it works</a></div>
+        <p class="micro">Built with n8n · Google Gemini · Gmail · Google Sheets</p>
+      </div>
+      <div class="preview" aria-label="Illustrative FlowSentinel dashboard preview">
+        <div class="previewtop"><span>FLOWSENTINEL / INCIDENT OVERVIEW</span><span class="live">● MONITORING PREVIEW</span></div>
+        <div class="statgrid"><div class="stat"><b>08</b><span>DEMO INCIDENTS</span></div><div class="stat"><b>03</b><span>HIGH SEVERITY</span></div><div class="stat"><b>02</b><span>WORKFLOWS</span></div></div>
+        <div class="incident"><div class="incidenthead"><strong>Authentication Error</strong><span class="pill">HIGH</span></div><div class="code">Workflow: Customer Order Automation
+Failed node: Google Sheets
+Cause: OAuth access token may be invalid or expired
+Retry safe: No — verify credentials first</div></div>
+        <div class="code">✓ Incident structured<br>✓ AI diagnosis generated<br>✓ Email alert prepared<br>✓ Incident record logged</div>
+      </div>
+    </section>
+    <section class="section" id="features"><div class="wrap">
+      <div class="sectionhead"><div class="kicker">One central view</div><h2>Turn workflow errors into actionable incidents</h2><p class="sub">Instead of manually inspecting every failed execution, route configured workflow errors into a central monitoring flow.</p></div>
+      <div class="cards">
+        <article class="card"><div class="ic">⌁</div><h3>Centralized monitoring</h3><p>Use one central error workflow for multiple n8n workflows that are configured to call it.</p></article>
+        <article class="card"><div class="ic">✧</div><h3>AI-assisted diagnosis</h3><p>Gemini analyses available error details and suggests a likely cause and troubleshooting steps.</p></article>
+        <article class="card"><div class="ic">✉</div><h3>Email notifications</h3><p>Send incident alerts through the Gmail account configured in your own n8n instance.</p></article>
+        <article class="card"><div class="ic">▤</div><h3>Incident history</h3><p>Record structured incidents in Google Sheets for review and status tracking.</p></article>
+        <article class="card"><div class="ic">⛨</div><h3>Retry-safety guidance</h3><p>Receive advisory retry guidance. FlowSentinel does not automatically retry or repair workflows.</p></article>
+        <article class="card"><div class="ic">↺</div><h3>AI request fallback</h3><p>If the Gemini API request fails, a predefined fallback diagnosis can still be recorded.</p></article>
+      </div>
+    </div></section>
+    <section class="section" id="demo"><div class="wrap">
+      <div class="sectionhead"><div class="kicker">Try it yourself</div><h2>Interactive incident demo</h2><p class="sub">Choose a sample error and run a simulated diagnosis to see the kind of incident information FlowSentinel can produce.</p></div>
+      <div class="demo-shell">
+        <div class="demo-controls"><label for="errorType">Choose a simulated workflow error</label><select id="errorType"><option value="auth">Google Sheets authentication failure</option><option value="network">Network timeout</option><option value="validation">Data validation failure</option><option value="server">Server error</option><option value="critical">Critical system failure</option></select><button class="btn" id="runDemo">Run simulated diagnosis <span>→</span></button><p class="hint">This is a front-end simulation using example outputs. It does not call Gemini or execute an n8n workflow.</p></div>
+        <div class="demo-output"><div class="output-head"><strong>Incident diagnosis</strong><span class="status" id="demoStatus">WAITING FOR TEST</span></div><div class="placeholder" id="placeholder">Select an error type and run the demo.<br>Your example diagnosis will appear here.</div><div class="result" id="result" aria-live="polite"><div class="kicker" id="category">AUTHENTICATION ERROR</div><h3 id="diagnosisTitle">Credentials need attention</h3><p id="diagnosisText"></p><div class="resultgrid"><div class="resultbox"><small>SEVERITY</small><b id="severity"></b></div><div class="resultbox"><small>RETRY SAFE</small><b id="retry"></b></div></div><strong style="font-size:12px">Suggested next steps</strong><ul id="steps"></ul><p class="note">Example diagnosis only. Actual results depend on the error details, Gemini response and connected services.</p></div></div>
+      </div>
+    </div></section>
+    <section class="section" id="how"><div class="wrap">
+      <div class="sectionhead"><div class="kicker">Simple workflow</div><h2>How FlowSentinel works</h2><p class="sub">A central error workflow receives execution details, analyses the incident and records the result.</p></div>
+      <div class="steps">
+        <div class="step"><div class="num">01 / DETECT</div><h3>Workflow fails</h3><p>A configured n8n workflow encounters an unhandled execution error.</p></div>
+        <div class="step"><div class="num">02 / STRUCTURE</div><h3>Capture incident</h3><p>FS-01 receives the error and normalizes its key execution details.</p></div>
+        <div class="step"><div class="num">03 / DIAGNOSE</div><h3>Analyse with Gemini</h3><p>The AI request generates a category, severity and troubleshooting guidance.</p></div>
+        <div class="step"><div class="num">04 / RECORD</div><h3>Notify and log</h3><p>Gmail sends an alert and Google Sheets stores the incident record.</p></div>
+      </div>
+      <p class="note">Only workflows explicitly configured to use FS-01 are monitored. Error Trigger does not guarantee detection of every possible issue.</p>
+    </div></section>
+    <section class="section" id="purchase"><div class="wrap">
+      <div class="cta"><div><div class="kicker">Bring it to your n8n</div><h2>Ready to set up FlowSentinel?</h2><p>Get the workflow files and installation instructions. Connect your own Gemini, Gmail and Google Sheets credentials.</p></div><a class="btn" href="mailto:flowsentinel.project@gmail.com?subject=FlowSentinel%20setup%20enquiry">Enquire about setup <span>→</span></a></div>
+      <p class="note">Checkout and automatic file delivery are not enabled yet. This enquiry link is a temporary placeholder; no payment is collected on this website.</p>
+    </div></section>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> FlowSentinel. AI-assisted workflow error monitoring.</span><span>Academic prototype · Not a production reliability guarantee</span></div></footer>
+  <script>
+    const examples={
+      auth:{category:"AUTHENTICATION ERROR",title:"Credentials may be invalid or expired",text:"The workflow could not authenticate with Google Sheets. The OAuth access token may have expired, been revoked or lost required permissions.",severity:"High",retry:"No",steps:["Open the Google Sheets credential in n8n.","Reconnect the Google account and complete OAuth authorization.","Run the workflow again and confirm that the sheet operation succeeds."]},
+      network:{category:"NETWORK / TIMEOUT ERROR",title:"A service did not respond in time",text:"The workflow may have experienced a temporary network interruption or the external service may have been slow or unavailable.",severity:"Medium",retry:"Check first",steps:["Check whether the external service is reachable.","Review the node timeout and service status.","Retry only after confirming that repeating the operation will not create duplicate actions."]},
+      validation:{category:"DATA VALIDATION ERROR",title:"Input data may not match the expected format",text:"A field may be missing, incorrectly formatted or outside the accepted range required by the receiving node or service.",severity:"Medium",retry:"No",steps:["Inspect the incoming item data and required fields.","Check field names, data types and formatting.","Correct the source data or validation rules before running again."]},
+      server:{category:"SERVER ERROR",title:"The external service returned an error",text:"The destination service may have encountered an internal problem while processing the request. The available error message is not enough to confirm the exact root cause.",severity:"Medium",retry:"Check first",steps:["Review the external service status and response details.","Check whether the request was partially processed.","Retry only after confirming that the action is safe to repeat."]},
+      critical:{category:"SYSTEM FAILURE",title:"Treat this incident as critical",text:"The simulated error indicates a broad service interruption. Stop dependent processing and verify the affected systems before resuming.",severity:"Critical",retry:"No",steps:["Pause dependent business processing if necessary.","Check service health, credentials and recent configuration changes.","Confirm data integrity and resolve the underlying issue before resuming."]}
+    };
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.getElementById("runDemo").addEventListener("click",()=>{
+      const key=document.getElementById("errorType").value, item=examples[key];
+      document.getElementById("placeholder").style.display="none";
+      const result=document.getElementById("result");result.classList.add("show");
+      document.getElementById("demoStatus").textContent="SIMULATION COMPLETE";
+      document.getElementById("category").textContent=item.category;
+      document.getElementById("diagnosisTitle").textContent=item.title;
+      document.getElementById("diagnosisText").textContent=item.text;
+      document.getElementById("severity").textContent=item.severity;
+      document.getElementById("retry").textContent=item.retry;
+      document.getElementById("steps").innerHTML=item.steps.map(s=>"<li>"+s+"</li>").join("");
+    });
+  </script>
+</body>
+</html>
